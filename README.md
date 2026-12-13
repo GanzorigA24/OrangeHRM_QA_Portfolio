@@ -4,11 +4,11 @@
 
 This project demonstrates my practical skills in Software Quality Assurance (QA) through manual and automated testing of the OrangeHRM Open Source Demo web application.
 
-The project includes test planning, test scenario design, detailed test case creation, manual test execution, evidence collection, and automated testing using Playwright and TypeScript.
+The project includes test planning, test scenario design, detailed test case creation, manual test execution, evidence collection, UI automation, and API testing using Playwright and TypeScript.
 
 **Application:** OrangeHRM Open Source Demo  
 **Website:** https://opensource-demo.orangehrmlive.com/  
-**Testing Types:** Manual Functional Testing, Exploratory Testing, and Automated Regression Testing  
+**Testing Types:** Manual Functional Testing, Exploratory Testing, Automated UI Testing, API Testing, and Regression Testing  
 **Automation Tools:** Playwright and TypeScript  
 **Browsers Tested:** Chromium, Firefox, and WebKit
 
@@ -37,6 +37,11 @@ The project covers the following application areas:
 ```text
 OrangeHRM_QA_Portfolio/
 ├── Automation/
+│   ├── Pages/
+│   │   ├── AdminPage.ts
+│   │   └── LoginPage.ts
+│   ├── api-tests/
+│   │   └── orangehrm-api.spec.ts
 │   ├── tests/
 │   │   ├── orangehrm-login.spec.ts
 │   │   └── orangehrm-admin.spec.ts
@@ -68,9 +73,9 @@ Manual testing activities include:
 - Recorded actual results and test statuses.
 - Captured and organized screenshots as test evidence.
 
-## Automated Testing
+## Automated UI Testing
 
-Automated tests were developed using Playwright and TypeScript.
+Automated UI tests were developed using Playwright and TypeScript.
 
 The automated tests cover:
 
@@ -83,9 +88,20 @@ The automated tests cover:
 7. Existing username can be searched.
 8. Users can be filtered by Admin role.
 
+### Page Object Model (POM)
+
+The automation framework uses the Page Object Model design pattern to organize page elements and actions separately from test cases.
+
+The current page objects include:
+
+- **LoginPage.ts:** Handles login page navigation, input fields, and login actions.
+- **AdminPage.ts:** Handles Admin navigation, user search, role filtering, and table results.
+
+This structure improves code organization, readability, and maintainability.
+
 ### Cross-Browser Test Results
 
-The complete automated test suite was executed across three browsers.
+The UI automation suite was executed across three browsers.
 
 | Browser | Passed | Failed |
 |---|---:|---:|
@@ -94,7 +110,40 @@ The complete automated test suite was executed across three browsers.
 | WebKit | 8 | 0 |
 | **Total** | **24** | **0** |
 
-**Final Result: 24/24 test executions passed.**
+**UI Test Result: 24/24 executions passed.**
+
+## API Testing
+
+API tests were developed using Playwright's API testing capabilities.
+
+The current API tests cover:
+
+1. Verify that requests without authentication are rejected with HTTP 401 Unauthorized.
+2. Verify that requests with an invalid Bearer token are redirected to the login page.
+3. Verify that unsupported DELETE requests return HTTP 405 Method Not Allowed.
+
+### API Test Results
+
+| Test | Expected Result | Status |
+|---|---|---|
+| Request without authentication | 401 Unauthorized | Passed |
+| Invalid authentication token | 302 Redirect | Passed |
+| Unsupported HTTP method | 405 Method Not Allowed | Passed |
+| **Total** | **3 tests** | **3 Passed** |
+
+**API Test Result: 3/3 passed.**
+
+## Overall Automation Results
+
+The complete Playwright test suite was executed successfully.
+
+| Test Category | Executions | Passed | Failed |
+|---|---:|---:|---:|
+| UI Tests (3 browsers) | 24 | 24 | 0 |
+| API Tests | 3 | 3 | 0 |
+| **Total** | **27** | **27** | **0** |
+
+**Final Result: 27/27 automated test executions passed.**
 
 The Playwright configuration uses one worker to provide consistent test execution against the shared hosted demo application.
 
@@ -127,10 +176,24 @@ npx playwright install
 ### 5. Run all automated tests
 
 ```bash
-npx playwright test
+npm test
 ```
 
-### 6. View the HTML test report
+### 6. Run UI tests
+
+```bash
+npx playwright test --project=chromium
+```
+
+You can also replace `chromium` with `firefox` or `webkit`.
+
+### 7. Run API tests
+
+```bash
+npm run test:api
+```
+
+### 8. View the HTML test report
 
 ```bash
 npx playwright show-report
@@ -145,17 +208,20 @@ npx playwright show-report
 - [x] Executed manual test cases
 - [x] Captured and organized test evidence
 - [x] Developed Playwright automation tests using TypeScript
+- [x] Implemented Page Object Model (POM)
 - [x] Configured Chromium, Firefox, and WebKit
+- [x] Developed API tests
+- [x] Created separate API test execution script
 - [x] Executed the complete automated test suite
-- [x] Achieved 24/24 passing test executions
-- [x] Committed and pushed project files to GitHub
+- [x] Achieved 27/27 passing automated test executions
 
 ## Project Goals
 
 - Develop practical manual testing skills.
 - Improve test scenario and test case design.
 - Understand functional and regression testing.
-- Practice test automation using Playwright and TypeScript.
+- Practice UI automation using Playwright and TypeScript.
+- Learn API testing and HTTP response validation.
 - Improve debugging and problem-solving skills.
 - Build a practical QA portfolio for future job applications.
 
