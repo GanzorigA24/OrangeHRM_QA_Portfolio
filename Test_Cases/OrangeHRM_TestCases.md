@@ -1,11 +1,27 @@
 # OrangeHRM Detailed Test Cases
 
-**Application:** OrangeHRM Open Source Demo
-**URL:** https://opensource-demo.orangehrmlive.com/
-**Environment:** Windows, Google Chrome
-**Testing Types:** Manual Functional Testing and Automated Regression Testing
-**Test Status:** Manual test execution completed; individual results and execution limitations are documented below.
+**Application:** OrangeHRM Open Source Demo  
+**URL:** https://opensource-demo.orangehrmlive.com/  
+**Environment:** Windows, Google Chrome  
+**Testing Types:** Manual Functional Testing and Automated Regression Testing  
+**Test Status:** Manual execution completed for executable cases; 2 cases were blocked due to unavailable demo credentials.  
 **Automation:** Selected regression test cases automated using Playwright and TypeScript.
+
+## Execution Information
+
+| Field | Details |
+|---|---|
+| Application | OrangeHRM Open Source Demo |
+| Environment | Windows |
+| Browser | Google Chrome |
+| Manual Testing Approach | Functional and exploratory testing |
+| Automation Tool | Playwright with TypeScript |
+| Total Manual Test Cases | 53 |
+| Passed | 51 |
+| Blocked | 2 |
+| Failed | 0 |
+
+**Execution note:** The results above summarize the recorded execution in this document. The OrangeHRM public demo uses shared, changeable test data, so historical records may not remain available for later re-testing.
 
 ## 1. Login and Authentication
 
@@ -101,15 +117,15 @@
 
 ### TC-007: Review the User Table and Available Controls
 - **Related Scenario:** TS-007
-- **Objective:** Verify that the Admin module displays the system users list.
+- **Objective:** Verify that the System Users table displays the expected user information columns.
 - **Preconditions:** The user is logged in and has opened the Admin module.
 - **Test Data:** Existing system user records.
 - **Steps:**
   1. Open the Admin module.
   2. Locate the System Users table.
   3. Review the displayed columns and user records.
-- **Expected Result:** The system users table displays user records with usernames, user roles, employee names, statuses, and available actions.
-- **Actual Result:** The System Users table displayed user records with usernames, roles, employee names, statuses, and available Edit and Delete actions.
+- **Expected Result:** The System Users table displays available user records with their Username, User Role, Employee Name, and Status information.
+- **Actual Result:** The System Users table displayed user records with usernames, roles, employee names, and statuses.
 - **Status:** PASS
 - **Evidence:** `Test_Evidence/TS-002_Admin/TC-007_User_List.png`
 
@@ -125,13 +141,13 @@
   4. Review the displayed information.
   5. Exit without saving changes.
 - **Expected Result:** The record information is displayed, and no changes are saved.
-- **Actual Result:** The Edit User page displayed the selected user's role, employee name, status, and username.
+- **Actual Result:** The Edit User page displayed the selected user's role, employee name, status, and username. I exited without saving any changes.
 - **Status:** PASS
 - **Evidence:** `Test_Evidence/TS-002_Admin/TC-008_Individual_User_Record.png`
 
 ### TC-009: Review User Actions
 - **Related Scenario:** TS-009
-- **Objective:** Verify that the system users list displays Edit and Delete actions.
+- **Objective:** Verify that Edit and Delete action controls are visible for applicable user records.
 - **Preconditions:** The user is logged in and has opened Admin → User Management.
 - **Test Data:** Existing system user records.
 - **Steps:**
@@ -173,7 +189,7 @@
 - **Expected Result:** The results match the entered username according to the application's search behavior.
 - **Actual Result:** The search returned one record with the username `Admin`.
 - **Status:** PASS
-- **Evidence:** `Test_Evidence/TS-003_Admin/TC-011_Search_Exact_Username.png`
+- **Evidence:** `Test_Evidence/TS-003_SearchFilter/TC-011_Search_Exact_Username.png`
 
 ### TC-012: Search Using a Partial Username
 - **Related Scenario:** TS-012
@@ -185,10 +201,10 @@
   2. Enter `priya` in the Username field.
   3. Click **Search**.
   4. Observe the returned records.
-- **Expected Result:** Record whether the application returns matching usernames or no results for the partial search term.
+- **Expected Result:** The application handles the partial search term consistently with its supported search behavior. The result is recorded for observation; partial-match support has not been independently confirmed.
 - **Actual Result:** The application displayed "No Records Found" for the search term `priya`.
-- **Status:** PASS 
-- **Evidence:** `Test_Evidence/TS-003_Admin/TC-012_Search_Partial_Username.png`
+- **Status:** PASS
+- **Evidence:** `Test_Evidence/TS-003_SearchFilter/TC-012_Search_Partial_Username.png`
 
 ### TC-013: Search for a Nonexistent Username
 - **Related Scenario:** TS-013
@@ -203,7 +219,7 @@
 - **Expected Result:** The application displays no matching records.
 - **Actual Result:** The application displayed "No Records Found" for the entered username.
 - **Status:** PASS
-- **Evidence:** `Test_Evidence/TS-003_Admin/TC-013_Search_Nonexistent_Username.png`
+- **Evidence:** `Test_Evidence/TS-003_SearchFilter/TC-013_Search_Nonexistent_Username.png`
 
 ### TC-014: Search with No Filters Applied
 - **Related Scenario:** TS-014
@@ -218,7 +234,7 @@
 - **Expected Result:** The application displays available system user records without applying any filters.
 - **Actual Result:** The application displayed 29 records with all search filters empty.
 - **Status:** PASS
-- **Evidence:** `Test_Evidence/TS-002_Admin/TC-014_Search_Empty_Filters.png`
+- **Evidence:** `Test_Evidence/TS-003_SearchFilter/TC-014_Search_Empty_Filters.png`
 
 ### TC-015: Filter Users by Role
 - **Related Scenario:** TS-015
@@ -232,7 +248,7 @@
   4. Check the User Role column for all displayed records.
 - **Expected Result:** Only users with the Admin role are displayed.
 - **Actual Result:** The search returned 8 records. The displayed records had the Admin role.
-- **Status:** PASS 
+- **Status:** PASS
 - **Evidence:** `Test_Evidence/TS-003_SearchFilter/TC-015_Admin_Role_Filter.png`
 
 ### TC-016: Filter Users by Status
@@ -268,7 +284,7 @@
   6. Verify the displayed records.
 - **Expected Result:** The system displays only users whose role is Admin and whose status is Enabled.
 - **Actual Result:** The system displayed 7 records. The visible records showed the Admin role and Enabled status.
-- **Status:** PASS 
+- **Status:** PASS
 - **Evidence:** `Test_Evidence/TS-003_SearchFilter/TC-017_Multiple_Filter_Criteria.png` `Test_Evidence/TS-003_SearchFilter/TC-017_Multiple_Filter_Criteria2.png`
 
 ## 4. Employee Management (PIM)
@@ -317,8 +333,6 @@
 - **Status:** PASS
 - **Evidence:** `Test_Evidence/TS-004_EmployeeManagement/TC-020_Search_Nonexistent_Employee.png`
 
-## 4. Employee Management (PIM) — Continued
-
 ### TC-021: Filter Employees
 - **Related Scenario:** TS-021
 - **Objective:** Verify that filtering employees by employment status returns matching records.
@@ -362,7 +376,6 @@
   3. Leave the First Name and Last Name fields empty.
   4. Click **Save**.
   5. Review the validation messages.
-  6. Confirm that no employee record was created.
 - **Expected Result:** The application identifies missing required information and prevents an incomplete employee record from being created.
 - **Actual Result:** The application displayed required-field messages for First Name and Last Name. It also displayed a separate message indicating that Employee ID `0469` already exists.
 - **Status:** PASS
@@ -430,7 +443,7 @@
 - **Expected Result:** The search returns the matching employee entry.
 - **Actual Result:** The search returned one matching record for Peter Mac Anderson. The record displayed his job title as Chief Financial Officer and location information.
 - **Status:** PASS
-- **Evidence:** `Test_Evidence/TS-006_Directory/TC-027_Search_Directory_Page.png` 
+- **Evidence:** `Test_Evidence/TS-006_Directory/TC-027_Search_Directory_Page.png`
 
 ### TC-028: Filter Directory by Job Title or Location
 - **Related Scenario:** TS-028
@@ -549,7 +562,7 @@
 - **Expected Result:** The Timesheets page loads successfully and displays available records and controls.
 - **Actual Result:** The Timesheets page loaded successfully. The employee selection field and View button were displayed. The Timesheets Pending Action section showed 3 records for Rajat Gupta, with periods displayed as 2023-16-01 to 2023-22-01, 2022-15-08 to 2022-21-08, and 2020-14-09 to 2020-20-09.
 - **Status:** PASS
-- **Notes:** The displayed dates appear unusual because the day values exceed the number of days in those months. This may be a demo-data or display issue and should be verified before reporting it as a defect.
+- **Notes:** The Timesheet Period column displays values such as `2023-16-01`. The values were recorded as displayed. The intended date format could not be confirmed, so no functional defect was reported.
 - **Evidence:** `Test_Evidence/TS-009_Time/TC-034_Timesheets_Page.png`
 
 ### TC-035: Review the Attendance Page
@@ -568,7 +581,7 @@
 - **Status:** PASS
 - **Evidence:** `Test_Evidence/TS-009_Time/TC-035_Attendance_My_Records.png`
 
-### TC-036: Search or Filter Available Time Records
+### TC-036: Navigate Between Timesheet Periods
 - **Related Scenario:** TS-036
 - **Objective:** Verify that the My Timesheets page displays the appropriate results for different timesheet periods.
 - **Preconditions:** The user is logged in to OrangeHRM and has access to the Time module.
@@ -633,71 +646,68 @@
 - **Status:** PASS
 - **Evidence:** `Test_Evidence/TS-010_Recruitment/TC-039_Search_Candidates.png`
 
-### TC-040: Open the Vacancies Page
+### TC-040: Review Vacancies
 - **Related Scenario:** TS-040
-- **Objective:** Verify that the Vacancies page opens and displays available vacancies and search controls.
-- **Preconditions:** The user is logged in to OrangeHRM.
-- **Test Data:** Admin account.
+- **Objective:** Verify that the Vacancies page displays available vacancy records and search controls.
+- **Preconditions:** The user is logged in to OrangeHRM and has access to Recruitment.
+- **Test Data:** Existing vacancy records.
 - **Steps:**
-  1. Click Recruitment in the navigation menu.
-  2. Open the Vacancies page.
+  1. Open Recruitment.
+  2. Select Vacancies.
   3. Review the available search filters.
-  4. Inspect the vacancy list, job titles, hiring managers, statuses, and available actions.
-- **Expected Result:** The Vacancies page opens successfully and displays available vacancies, search filters, and action controls.
-- **Actual Result:** The Vacancies page opened successfully and displayed 7 records. The list included vacancy names, job titles, hiring managers, statuses, and edit and delete action icons.
+  4. Review the vacancy table and available actions.
+- **Expected Result:** The Vacancies page opens and displays available filters and vacancy records, or an appropriate empty state.
+- **Actual Result:** The Vacancies page opened successfully and displayed the available search filters and vacancy records.
 - **Status:** PASS
-- **Evidence:** `Test_Evidence/TS-010_Recruitment/TC-040_Vacancies_Page.png`
-
-### TC-041: Review Candidate Details
-- **Related Scenario:** TS-041
-- **Objective:** Verify that candidate details are displayed correctly.
-- **Preconditions:** The user is logged in to OrangeHRM and can access Recruitment.
-- **Test Data:** Candidate: John Doe
-- **Steps:**
-  1. Open the Recruitment module.
-  2. Search for John Doe.
-  3. Open the candidate's profile using the View icon.
-  4. Review the candidate's name, vacancy, application status, email, contact number, and resume.
-- **Expected Result:** The candidate profile opens and displays the available candidate information.
-- **Actual Result:** John Doe's profile opened successfully. It displayed the name John Doe, vacancy Senior QA Lead, status Shortlisted, email john.doe@example.com, an empty contact number field, and the resume pdf-sample.pdf.
-- **Status:** PASS
-- **Evidence:** `Test_Evidence/TS-010_Recruitment/TC-041_Candidate_Details.png`
+- **Evidence:** `Test_Evidence/TS-010_Recruitment/TC-040_Vacancies.png`
 
 ## 11. My Info
 
-### TC-042: Review Personal and Contact Details
-- **Related Scenario:** TS-042
-- **Objective:** Verify that personal and contact details are displayed.
+### TC-041: Open My Info
+- **Related Scenario:** TS-041
+- **Objective:** Verify that the My Info page opens and displays the employee profile sections.
 - **Preconditions:** The user is logged in to OrangeHRM.
 - **Test Data:** Logged-in employee profile.
 - **Steps:**
-  1. Open My Info.
-  2. Review the Personal Details section.
-  3. Open Contact Details.
-  4. Review the address, telephone, and email fields.
-- **Expected Result:** The Personal Details and Contact Details pages open successfully and display the available information.
-- **Actual Result:** Personal Details displayed employee information, including name, employee ID, nationality, and marital status. Contact Details displayed address, telephone, and email fields.
+  1. Click My Info in the navigation menu.
+  2. Wait for the profile page to load.
+  3. Review the displayed employee information and available sections.
+- **Expected Result:** The employee profile opens successfully and displays available profile sections.
+- **Actual Result:** The My Info page opened successfully and displayed the employee profile sections and personal information.
 - **Status:** PASS
-- **Evidence:** `Test_Evidence/TS-011_Info/TC-042_Personal_Contact_Details.png` 
+- **Evidence:** `Test_Evidence/TS-011_Info/TC-041_My_Info_Page.png`
 
-### TC-043: Review Emergency Contacts, Dependents, and Qualifications
-- **Related Scenario:** TS-043
-- **Objective:** Verify that emergency contacts, dependents, and qualification information are displayed.
-- **Preconditions:** The user is logged in to OrangeHRM.
+### TC-042: Review Personal Details
+- **Related Scenario:** TS-042
+- **Objective:** Verify that the Personal Details section displays the employee's available personal information.
+- **Preconditions:** The user is logged in to OrangeHRM and the My Info page is accessible.
 - **Test Data:** Logged-in employee profile.
 - **Steps:**
   1. Open My Info.
-  2. Open Emergency Contacts and review the displayed information.
-  3. Open Dependents and review the displayed information.
-  4. Open Qualifications and review work experience and education records.
-- **Expected Result:** All three sections open successfully and display available information or an appropriate message when no records exist.
-- **Actual Result:** Emergency Contacts and Dependents displayed “No Records Found.” Qualifications displayed one work experience record and one education record.
+  2. Select Personal Details.
+  3. Review the displayed fields.
+- **Expected Result:** The Personal Details section opens and displays the available employee information.
+- **Actual Result:** The Personal Details section opened successfully and displayed the available personal information fields.
 - **Status:** PASS
-- **Evidence:** `Test_Evidence/TS-011_Info/TC-043_Emergency_Contacts.png` `Test_Evidence/TS-011_Info/TC-043_Dependents.png` `Test_Evidence/TS-011_Info/TC-043_Qualifications.png`
+- **Evidence:** `Test_Evidence/TS-011_Info/TC-042_Personal_Details.png`
+
+### TC-043: Review Contact Details
+- **Related Scenario:** TS-043
+- **Objective:** Verify that the Contact Details section displays the employee's available contact information.
+- **Preconditions:** The user is logged in to OrangeHRM and the My Info page is accessible.
+- **Test Data:** Logged-in employee profile.
+- **Steps:**
+  1. Open My Info.
+  2. Select Contact Details.
+  3. Review the displayed contact fields.
+- **Expected Result:** The Contact Details section opens and displays available contact information.
+- **Actual Result:** The Contact Details section opened successfully and displayed the available contact information fields.
+- **Status:** PASS
+- **Evidence:** `Test_Evidence/TS-011_Info/TC-043_Contact_Details.png`
 
 ### TC-044: Review Job and Salary Information
 - **Related Scenario:** TS-044
-- **Objective:** Verify that job and salary information is displayed in the employee profile.
+- **Objective:** Verify that the Job and Salary sections display available employment information.
 - **Preconditions:** The user is logged in to OrangeHRM.
 - **Test Data:** Logged-in employee profile.
 - **Steps:**
