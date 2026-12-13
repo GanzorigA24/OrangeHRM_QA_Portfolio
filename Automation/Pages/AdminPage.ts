@@ -1,0 +1,72 @@
+import { Page, Locator } from '@playwright/test';
+
+export class AdminPage {
+  readonly page: Page;
+  readonly adminMenu: Locator;
+  readonly systemUsersHeading: Locator;
+  readonly searchButton: Locator;
+  readonly usernameSearchInput: Locator;
+  readonly userRoleField: Locator;
+  readonly resultsTable: Locator;
+  readonly resultRows: Locator;
+
+  constructor(page: Page) {
+    this.page = page;
+
+    this.adminMenu = page.getByRole('link', { name: 'Admin' });
+
+    this.systemUsersHeading = page.getByRole('heading', {
+      name: 'System Users',
+    });
+
+    this.searchButton = page.getByRole('button', {
+      name: 'Search',
+    });
+
+    this.usernameSearchInput = page.getByRole('textbox').nth(1);
+
+    this.userRoleField = page
+      .locator('.oxd-input-group')
+      .filter({
+        has: page.getByText('User Role', { exact: true }),
+      });
+
+    this.resultsTable = page.getByRole('table');
+
+    this.resultRows = page.locator(
+      '.oxd-table-body .oxd-table-row'
+    );
+  }
+
+  async navigateToAdmin() {
+    await this.adminMenu.click();
+  }
+
+  async searchByUsername(username: string) {
+    await this.usernameSearchInput.fill(username);
+    await this.searchButton.click();
+  }
+
+  async filterByUserRole(role: string) {
+    await this.userRoleField.locator('.oxd-select-text').click();
+
+    await this.page
+      .locator('.oxd-select-dropdown')
+      .getByText(role, { exact: true })
+      .click();
+
+    await this.searchButton.click();
+  }
+
+  async getResultCount() {
+    return await this.resultRows.count();
+  }
+
+  async getUserRoleFromRow(index: number) {
+    return await this.resultRows
+      .nth(index)
+      .locator('.oxd-table-cell')
+      .nth(2)
+      .innerText();
+  }
+}
