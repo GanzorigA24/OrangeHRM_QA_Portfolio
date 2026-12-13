@@ -36,28 +36,54 @@ The project covers the following application areas:
 
 ```text
 OrangeHRM_QA_Portfolio/
+│
 ├── Automation/
+│   ├── api-tests/
+│   │   └── orangehrm-api.spec.ts
+│   │
 │   ├── Pages/
 │   │   ├── AdminPage.ts
 │   │   └── LoginPage.ts
-│   ├── api-tests/
-│   │   └── orangehrm-api.spec.ts
+│   │
 │   ├── tests/
-│   │   ├── orangehrm-login.spec.ts
-│   │   └── orangehrm-admin.spec.ts
+│   │   ├── orangehrm-admin.spec.ts
+│   │   └── orangehrm-login.spec.ts
+│   │
 │   ├── .gitignore
 │   ├── package.json
 │   ├── package-lock.json
 │   └── playwright.config.ts
+│
 ├── Bug_Reports/
 │   └── Bug_Report_Template.md
+│
 ├── Test_Cases/
 │   └── OrangeHRM_TestCases.md
+│
 ├── Test_Evidence/
+│   ├── Playwright_Test_Evidence/
+│   ├── TS-001_LoginAuthentication/
+│   ├── TS-002_Admin/
+│   ├── TS-003_SearchFilter/
+│   ├── TS-004_EmployeeManagement/
+│   ├── TS-005_RolesPermissions/
+│   ├── TS-006_Directory/
+│   ├── TS-007_Dashboard/
+│   ├── TS-008_Leave/
+│   ├── TS-009_Time/
+│   ├── TS-010_Recruitment/
+│   ├── TS-011_Info/
+│   ├── TS-012_Performance/
+│   ├── TS-013_Maintenance/
+│   ├── TS-014_Claim/
+│   └── TS-015_Buzz/
+│
 ├── Test_Plan/
 │   └── OrangeHRM_TestPlan.md
+│
 ├── Test_Scenarios/
 │   └── OrangeHRM_TestScenarios.md
+│
 ├── .gitignore
 └── README.md
 ```
