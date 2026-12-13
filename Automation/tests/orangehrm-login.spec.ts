@@ -1,7 +1,7 @@
 import { test, expect } from '@playwright/test';
 
 test('OrangeHRM login page loads successfully', async ({ page }) => {
-  await page.goto('https://opensource-demo.orangehrmlive.com/');
+  await page.goto('/');
 
   await expect(page).toHaveTitle(/OrangeHRM/);
 
@@ -19,7 +19,7 @@ test('OrangeHRM login page loads successfully', async ({ page }) => {
 });
 
 test('OrangeHRM shows an error for invalid login', async ({ page }) => {
-  await page.goto('https://opensource-demo.orangehrmlive.com/');
+  await page.goto('/');
 
   await page.getByRole('textbox', { name: 'Username' }).fill('invalid_user');
   await page.getByRole('textbox', { name: 'Password' }).fill('wrong_password');
@@ -30,17 +30,16 @@ test('OrangeHRM shows an error for invalid login', async ({ page }) => {
 });
 
 test('TC-003: Empty login fields show required validation', async ({ page }) => {
-  await page.goto('https://opensource-demo.orangehrmlive.com/');
+  await page.goto('/');
 
   await page.getByRole('button', { name: 'Login' }).click();
 
   await expect(page.getByText('Required').first()).toBeVisible();
-
   await expect(page.getByText('Required').nth(1)).toBeVisible();
 });
 
 test('TC-004: User can log out successfully', async ({ page }) => {
-  await page.goto('https://opensource-demo.orangehrmlive.com/');
+  await page.goto('/');
 
   // Log in.
   await page.getByRole('textbox', { name: 'Username' }).fill('Admin');
@@ -64,7 +63,7 @@ test('TC-004: User can log out successfully', async ({ page }) => {
 });
 
 test('TC-005: Protected dashboard redirects after logout', async ({ page }) => {
-  await page.goto('https://opensource-demo.orangehrmlive.com/');
+  await page.goto('/');
 
   // Log in.
   await page.getByRole('textbox', { name: 'Username' }).fill('Admin');
@@ -80,7 +79,7 @@ test('TC-005: Protected dashboard redirects after logout', async ({ page }) => {
   await expect(page).toHaveURL(/auth\/login/);
 
   // Try to access the dashboard directly.
-  await page.goto('https://opensource-demo.orangehrmlive.com/web/index.php/dashboard/index');
+  await page.goto('/web/index.php/dashboard/index');
 
   // Verify that access requires authentication.
   await expect(page).toHaveURL(/auth\/login/);
