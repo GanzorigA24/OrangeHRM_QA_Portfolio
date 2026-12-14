@@ -85,7 +85,7 @@
 |---|---|---|
 | TS-034 | Review the Timesheets page | Verify that the Timesheets page loads and displays available options or records. |
 | TS-035 | Review the Attendance page | Verify that the Attendance page loads and displays available records or actions. |
-| TS-036 | Search or filter available time records | Verify that available search criteria narrow time records correctly. |
+| TS-036 | Navigate between timesheet periods | Verify that users can navigate between available timesheet periods and view the corresponding records. |
 | TS-037 | Review Time reports | Verify that available Time reports can be accessed and that their search and filtering options work as expected. |
 
 ## 10. Recruitment

@@ -40,15 +40,12 @@ OrangeHRM_QA_Portfolio/
 ├── Automation/
 │   ├── api-tests/
 │   │   └── orangehrm-api.spec.ts
-│   │
 │   ├── Pages/
 │   │   ├── AdminPage.ts
 │   │   └── LoginPage.ts
-│   │
 │   ├── tests/
 │   │   ├── orangehrm-admin.spec.ts
 │   │   └── orangehrm-login.spec.ts
-│   │
 │   ├── .gitignore
 │   ├── package.json
 │   ├── package-lock.json
@@ -84,6 +81,8 @@ OrangeHRM_QA_Portfolio/
 ├── Test_Scenarios/
 │   └── OrangeHRM_TestScenarios.md
 │
+├── Test_Execution_Report.md
+├── Test_Traceability_Matrix.md
 ├── .gitignore
 └── README.md
 ```
@@ -120,7 +119,7 @@ Automated UI tests were developed using Playwright and TypeScript.
 
 The automated tests cover:
 
-1. Login page loads successfully.
+1. Successful login with valid credentials.
 2. Invalid login credentials display an error.
 3. Empty login fields display required validation.
 4. User can log out successfully.
