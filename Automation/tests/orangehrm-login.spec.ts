@@ -27,8 +27,11 @@ test('TC-003: Empty login fields show required validation', async ({ page }) => 
   await loginPage.navigate();
   await loginPage.loginButton.click();
 
-  await expect(page.getByText('Required').first()).toBeVisible();
-  await expect(page.getByText('Required').nth(1)).toBeVisible();
+  const requiredMessages = page.getByText('Required', {
+    exact: true,
+  });
+
+  await expect(requiredMessages).toHaveCount(2);
 });
 
 test('TC-004: User can log out successfully', async ({ page }) => {

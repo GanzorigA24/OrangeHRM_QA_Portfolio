@@ -14,9 +14,7 @@ export class LoginPage {
       name: 'Username',
     });
 
-    this.passwordInput = page.getByRole('textbox', {
-      name: 'Password',
-    });
+    this.passwordInput = page.locator('input[type="password"]');
 
     this.loginButton = page.getByRole('button', {
       name: 'Login',

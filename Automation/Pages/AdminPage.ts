@@ -40,9 +40,8 @@ export class AdminPage {
 
     this.resultsTable = page.getByRole('table');
 
-    this.resultRows = page.locator(
-      '.oxd-table-body .oxd-table-row'
-    );
+    this.resultRows = this.resultsTable
+      .locator('.oxd-table-body .oxd-table-row');
   }
 
   async navigateToAdmin() {
@@ -55,13 +54,17 @@ export class AdminPage {
   }
 
   async filterByUserRole(role: string) {
+    if (!['Admin', 'ESS'].includes(role)) {
+      throw new Error(`Unsupported user role: ${role}`);
+    }
+
     await this.userRoleField.locator('.oxd-select-text').click();
 
-    await this.page
+    const roleOption = this.page
       .locator('.oxd-select-dropdown')
-      .getByText(role, { exact: true })
-      .click();
+      .getByText(role, { exact: true });
 
+    await roleOption.click();
     await this.searchButton.click();
   }
 
@@ -70,9 +73,10 @@ export class AdminPage {
   }
 
   async getUserRoleFromRow(index: number) {
-    return await this.resultRows
-      .nth(index)
-      .locator('.oxd-table-cell')
+    const row = this.resultRows.nth(index);
+
+    return await row
+      .getByRole('cell')
       .nth(2)
       .innerText();
   }

@@ -19,7 +19,7 @@ test('TC-006: Open Admin User Management', async ({ page }) => {
   await expect(adminPage.systemUsersHeading).toBeVisible();
 });
 
-test('Search for an existing username', async ({ page }) => {
+test('TC-018: Search for an existing username', async ({ page }) => {
   const adminPage = new AdminPage(page);
 
   await adminPage.navigateToAdmin();
@@ -28,10 +28,12 @@ test('Search for an existing username', async ({ page }) => {
 
   await adminPage.searchByUsername('Admin');
 
-  await expect(adminPage.resultsTable).toContainText('Admin');
-  await expect(
-    adminPage.resultsTable.getByRole('row').nth(1)
-  ).toBeVisible();
+  const firstResultRow = adminPage.resultsTable
+    .getByRole('row')
+    .nth(1);
+
+  await expect(firstResultRow).toBeVisible();
+  await expect(firstResultRow).toContainText('Admin');
 });
 
 test('TC-019: Filter users by Admin role', async ({ page }) => {
@@ -43,11 +45,6 @@ test('TC-019: Filter users by Admin role', async ({ page }) => {
 
   await adminPage.filterByUserRole('Admin');
 
-  await expect(adminPage.resultsTable).toContainText('Admin', {
-    timeout: 10000,
-  });
-
-  // Verify that all returned users have the Admin role.
   await expect.poll(
     async () => {
       const rowCount = await adminPage.getResultCount();

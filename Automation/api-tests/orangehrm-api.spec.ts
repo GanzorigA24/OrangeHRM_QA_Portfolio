@@ -5,10 +5,7 @@ test('API rejects requests without authentication', async ({ request }) => {
     '/web/index.php/api/v2/directory/employees'
   );
 
-  // Verify the request is rejected.
   expect(response.status()).toBe(401);
-
-  // Verify the response uses JSON.
   expect(response.headers()['content-type']).toContain('application/json');
 });
 
@@ -24,7 +21,11 @@ test('API redirects requests with an invalid authentication token to login', asy
   );
 
   expect(response.status()).toBe(302);
-  expect(response.headers()['location']).toContain('/web/index.php/auth/login');
+
+  const location = response.headers()['location'];
+
+  expect(location).toBeTruthy();
+  expect(location).toContain('/web/index.php/auth/login');
 });
 
 test('API rejects unsupported HTTP methods', async ({ request }) => {
