@@ -99,6 +99,21 @@ Manual testing activities include:
 - Recorded actual results and test statuses.
 - Captured and organized screenshots as test evidence.
 
+### Manual Test Execution Results
+
+A total of 53 manual test cases were documented and executed.
+
+| Status | Test Cases |
+|---|---:|
+| Passed | 51 |
+| Blocked | 2 |
+| Failed | 0 |
+| **Total** | **53** |
+
+Two test cases were blocked because the available demo account did not provide the required access to verify role-based permissions and restricted access scenarios.
+
+Screenshots and execution evidence are organized in the `Test_Evidence/` directory.
+
 ## Automated UI Testing
 
 Automated UI tests were developed using Playwright and TypeScript.
@@ -158,6 +173,8 @@ The current API tests cover:
 | **Total** | **3 tests** | **3 Passed** |
 
 **API Test Result: 3/3 passed.**
+
+These tests demonstrate basic API response and authentication behavior. They do not represent complete API security testing.
 
 ## Overall Automation Results
 
@@ -231,7 +248,8 @@ npx playwright show-report
 - [x] Created test plan
 - [x] Designed 53 test scenarios
 - [x] Created 53 detailed test cases
-- [x] Executed manual test cases
+- [x] Executed 53 manual test cases
+- [x] Recorded 51 Passed, 2 Blocked, and 0 Failed
 - [x] Captured and organized test evidence
 - [x] Developed Playwright automation tests using TypeScript
 - [x] Implemented Page Object Model (POM)
