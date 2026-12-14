@@ -13,7 +13,9 @@ export class AdminPage {
   constructor(page: Page) {
     this.page = page;
 
-    this.adminMenu = page.getByRole('link', { name: 'Admin' });
+    this.adminMenu = page.getByRole('link', {
+      name: 'Admin',
+    });
 
     this.systemUsersHeading = page.getByRole('heading', {
       name: 'System Users',
@@ -23,7 +25,12 @@ export class AdminPage {
       name: 'Search',
     });
 
-    this.usernameSearchInput = page.getByRole('textbox').nth(1);
+    this.usernameSearchInput = page
+      .locator('.oxd-input-group')
+      .filter({
+        has: page.getByText('Username', { exact: true }),
+      })
+      .locator('input');
 
     this.userRoleField = page
       .locator('.oxd-input-group')
