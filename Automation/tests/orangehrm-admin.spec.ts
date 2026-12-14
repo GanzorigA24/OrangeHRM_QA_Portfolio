@@ -19,7 +19,7 @@ test('TC-006: Open Admin User Management', async ({ page }) => {
   await expect(adminPage.systemUsersHeading).toBeVisible();
 });
 
-test('TC-018: Search for an existing username', async ({ page }) => {
+test('TC-011: Search for an existing username', async ({ page }) => {
   const adminPage = new AdminPage(page);
 
   await adminPage.navigateToAdmin();
@@ -36,7 +36,7 @@ test('TC-018: Search for an existing username', async ({ page }) => {
   await expect(firstResultRow).toContainText('Admin');
 });
 
-test('TC-019: Filter users by Admin role', async ({ page }) => {
+test('TC-015: Filter users by Admin role', async ({ page }) => {
   const adminPage = new AdminPage(page);
 
   await adminPage.navigateToAdmin();
