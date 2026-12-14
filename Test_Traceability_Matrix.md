@@ -112,12 +112,12 @@ It helps track which application areas were tested, identify blocked test cases,
 | TS-038 | TC-038 | Open the Candidates page | PASS | `TS-010_Recruitment/TC-038_Candidates_Page.png` | Manual only |
 | TS-039 | TC-039 | Search or filter candidates | PASS | `TS-010_Recruitment/TC-039_Search_Candidates.png` | Manual only |
 | TS-040 | TC-040 | Review Vacancies | PASS | `TS-010_Recruitment/TC-040_Vacancies.png` | Manual only |
-| TS-041 | TC-041 | Review candidate details | PASS | No separate evidence listed in the detailed test case | Manual only |
 
 ### 3.11 My Info
 
 | Scenario ID | Test Case ID | Test Case Description | Manual Status | Evidence | Automation |
 |---|---|---|---|---|---|
+| TS-041 | TC-041 | Open My Info | PASS | `TS-011_Info/TC-041_My_Info_Page.png` | Manual only |
 | TS-042 | TC-042 | Review Personal Details | PASS | `TS-011_Info/TC-042_Personal_Details.png` | Manual only |
 | TS-043 | TC-043 | Review Contact Details | PASS | `TS-011_Info/TC-043_Contact_Details.png` | Manual only |
 | TS-044 | TC-044 | Review Job and Salary Information | PASS | `TS-011_Info/TC-044_Job_Information.png`, `TC-044_Salary_Information.png` | Manual only |
@@ -159,7 +159,7 @@ Eight manual test cases have corresponding UI automation coverage.
 
 | Test Case ID | Automated Test | Browser Coverage |
 |---|---|---|
-| TC-001 | Login page loads and valid login | Chromium, Firefox, WebKit |
+| TC-001 | Successful login with valid credentials | Chromium, Firefox, WebKit |
 | TC-002 | Invalid login credentials | Chromium, Firefox, WebKit |
 | TC-003 | Empty login fields validation | Chromium, Firefox, WebKit |
 | TC-004 | Successful logout | Chromium, Firefox, WebKit |

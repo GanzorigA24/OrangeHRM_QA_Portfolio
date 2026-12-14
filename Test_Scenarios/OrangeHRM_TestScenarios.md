@@ -95,15 +95,15 @@
 | TS-038 | Open the Candidates page | Verify that the Candidates page loads and displays available records or an appropriate empty state. |
 | TS-039 | Search or filter candidates | Verify that available candidate search and filters return matching results. |
 | TS-040 | Open the Vacancies page | Verify that the Vacancies page loads and displays available vacancy records or an appropriate empty state. |
-| TS-041 | Review candidate details | Verify that an available candidate record can be opened and viewed without saving changes. |
 
 ## 11. My Info
 
 | Scenario ID | Test Scenario | Purpose |
 |---|---|---|
-| TS-042 | Open My Info and review personal and contact details | Verify that accessible personal and contact information sections display correctly. |
-| TS-043 | Review emergency contacts, dependents, and qualifications | Verify that accessible sections display available information without making changes. |
-| TS-044 | Review job and salary information | Verify that employment and salary information is displayed as permitted for the signed-in account. |
+| TS-041 | Open My Info | Verify that the My Info page opens and displays the employee profile sections. |
+| TS-042 | Review Personal Details | Verify that the Personal Details section displays available employee information. |
+| TS-043 | Review Contact Details | Verify that the Contact Details section displays available employee contact information. |
+| TS-044 | Review Job and Salary Information | Verify that employment and salary information is displayed as permitted for the signed-in account. |
 
 ## 12. Performance
 
@@ -117,13 +117,13 @@
 
 | Scenario ID | Test Scenario | Purpose |
 |---|---|---|
-| TS-048 | Verify that Maintenance access is restricted to authorized users. | Verify that access to Maintenance is restricted to authorized users and that the application presents the expected access prompt or restriction. |
+| TS-048 | Verify that Maintenance access is restricted to authorized users | Verify that access to Maintenance is restricted to authorized users and that the application presents the expected access prompt or restriction. |
 
 ## 14. Claim
 
 | Scenario ID | Test Scenario | Purpose |
 |---|---|---|
-| TS-049 | Review the Submit Claim form |Identify the available fields and controls on the Submit Claim form without submitting a claim. |
+| TS-049 | Review the Submit Claim form | Identify the available fields and controls on the Submit Claim form without submitting a claim. |
 | TS-050 | Review My Claims and Employee Claims | Verify that accessible claim-list pages load and display records or an appropriate empty state. |
 | TS-051 | Review Assign Claim and Claim configuration | Verify that these pages can be inspected by an authorized user without changing shared data or settings. |
 

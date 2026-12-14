@@ -1,18 +1,17 @@
 import { test, expect } from '@playwright/test';
 import { LoginPage } from '../Pages/LoginPage';
 
-test('OrangeHRM login page loads successfully', async ({ page }) => {
+test('TC-001: Log in with valid credentials', async ({ page }) => {
   const loginPage = new LoginPage(page);
 
   await loginPage.navigate();
+  await loginPage.login('Admin', 'admin123');
 
-  await expect(page).toHaveTitle(/OrangeHRM/);
-  await expect(loginPage.usernameInput).toBeVisible();
-  await expect(loginPage.passwordInput).toBeVisible();
-  await expect(loginPage.loginButton).toBeVisible();
+  await expect(page).toHaveURL(/dashboard/);
+  await expect(page.getByRole('heading', { name: 'Dashboard' })).toBeVisible();
 });
 
-test('OrangeHRM shows an error for invalid login', async ({ page }) => {
+test('TC-002: OrangeHRM shows an error for invalid login', async ({ page }) => {
   const loginPage = new LoginPage(page);
 
   await loginPage.navigate();
