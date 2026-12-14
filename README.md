@@ -32,6 +32,17 @@ The project covers the following application areas:
 - Claims
 - Buzz
 
+## Project Documentation
+
+| Document | Description |
+|---|---|
+| [Test Plan](Test_Plan/OrangeHRM_TestPlan.md) | Testing scope, approach, environment, and criteria |
+| [Test Scenarios](Test_Scenarios/OrangeHRM_TestScenarios.md) | 53 high-level test scenarios |
+| [Detailed Test Cases](Test_Cases/OrangeHRM_TestCases.md) | 53 test cases with steps and expected results |
+| [Traceability Matrix](Test_Traceability_Matrix.md) | Mapping of scenarios, test cases, evidence, and automation |
+| [Test Execution Report](Test_Execution_Report.md) | Manual and automated execution results |
+| [Bug Reports](Bug_Reports/Bug_Report_Template.md) | Bug reporting information and testing results |
+
 ## Repository Structure
 
 ```text
